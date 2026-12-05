@@ -4,7 +4,7 @@
 
 This project studies a binary classification task for Capital Bikeshare in Washington, DC: given the hour, calendar and weather observations, predict whether the District Department of Transportation should increase available bikes. The target is `increase_stock`, with `low_bike_demand` meaning no increase is needed and `high_bike_demand` meaning an increase is needed. The supplied training dataset has 1,600 observations; a separate test dataset is expected later.
 
-The current shared foundation provides exploratory data analysis, consistent preprocessing, and naive benchmarks. Analysis and baseline work live in the existing notebooks; the standalone shared module provides preprocessing only. Advanced classifiers are not implemented here.
+The current shared foundation provides exploratory data analysis, consistent preprocessing, and naive benchmarks. Analysis, baseline and K-nearest neighbors work live in the existing notebooks (the KNN notebook is implemented end-to-end and saves `results/knn_results.json`); the standalone shared module provides preprocessing only.
 
 ## Dataset
 
@@ -27,6 +27,8 @@ README.md
 ## Setup
 
 Run commands from the project root. Python 3.10 or later is recommended.
+
+> **Note:** the pinned versions in `requirements.txt` target Python 3.10–3.13. On Python 3.15+ they may have no prebuilt wheels (pip will try to compile them); install newer releases instead, e.g. `python -m pip install -U numpy pandas scikit-learn matplotlib jupyter`.
 
 ### macOS/Linux
 
