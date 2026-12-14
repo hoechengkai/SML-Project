@@ -95,8 +95,8 @@ OUT_PATH.write_text(json.dumps({
 print("Saved:", OUT_PATH)
 
 # --- Final (test-set) evaluation: activate when the test CSV is released ---
-# X_test = pd.read_csv(ROOT / "data" / "test_data_ht2026.csv")   # no labels
-# production = models["Random Forest"]                     # fit on train + validation
-# production.fit(pd.concat([X_train, X_valid]), pd.concat([y_train, y_valid]))
-# y_test_pred = pd.Series(production.predict(X_test), name="increase_stock")
-# y_test_pred.to_csv(ROOT / "results" / "test_predictions.csv", index=False)
+X_test = pd.read_csv(ROOT / "data" / "test_data_fall2026.csv")   # no labels
+production = models["Random Forest"]                     # fit on train + validation
+production.fit(pd.concat([X_train, X_valid]), pd.concat([y_train, y_valid]))
+y_test_pred = pd.Series(production.predict(X_test), name="increase_stock")
+y_test_pred.to_csv(ROOT / "results" / "test_predictions.csv", index=False)
